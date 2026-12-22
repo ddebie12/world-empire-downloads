@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Empire for Mac and Windows</title>
+<meta name="description" content="A board game of world conquest that runs from 500 BC to today. If you know Risk, you know the basics. Free playtest for Mac and Windows.">
+<link rel="canonical" href="https://ddebie12.github.io/world-empire-downloads/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddebie12.github.io/world-empire-downloads/">
+<meta property="og:title" content="World Empire">
+<meta property="og:description" content="A board game of world conquest that runs from 500 BC to today. Free playtest for Mac and Windows.">
+<meta property="og:image" content="https://ddebie12.github.io/world-empire-downloads/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The World Empire map of Europe and North Africa in 500 BC, covered with small armies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4768">
+<link rel="icon" type="image/png" href="icon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/alegreya.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:Alegreya;src:url(fonts/alegreya.woff) format("woff");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(fonts/alegreya-sans-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--sea:#0f4768;--deep:#0a3049;--haze:#e8eff0;--ink:#13284a;--soft:#42546c;--red:#b9261f;--cream:#f3e8cf;--glow:#5fd0c5;--link:#0b5f79;--edge:clamp(1.25rem,5vw,6rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--haze);color:var(--ink);font:400 1.1875rem/1.5 "Alegreya Sans",Optima,Candara,sans-serif}
+h1,h2,h3{font-family:Alegreya,Palatino,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,1.5rem + 1.8vw,2.9rem)}
+h3{font-size:1.5rem}
+p{margin:0;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
+.wrap{width:min(100% - 2*var(--edge),88rem);margin-left:var(--edge)}
+
+.hero{position:relative;isolation:isolate;background:var(--sea);color:#fff;min-height:min(100svh,62rem);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.map{position:absolute;inset:0;z-index:-1}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 30%}
+.map img.over{opacity:0;transition:opacity .7s ease}
+.map img.over.on{opacity:1}
+.map::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--haze) 0,rgb(232 239 240/.94) 8.5rem,rgb(232 239 240/0) 15rem),linear-gradient(to right,rgb(10 50 76/.86),rgb(10 50 76/.74) 22%,rgb(10 50 76/0) 44%)}
+.intro{align-self:center;width:min(27rem,37vw);margin-left:var(--edge);padding-block:3rem 12rem}
+h1{font-size:clamp(3.4rem,6.4vw,6.2rem);line-height:.92;letter-spacing:-.012em}
+.intro>p{margin-top:1.25rem;font-size:1.3125rem;line-height:1.42}
+.get{margin-top:1.9rem;display:grid;gap:.8rem;justify-items:start}
+.ribbon{position:relative;isolation:isolate;display:flex;align-items:baseline;justify-content:space-between;gap:1.4rem;width:min(100%,22.5rem);padding:.92rem 2.5rem .92rem 1.35rem;text-decoration:none;font-weight:700;font-size:1.3125rem;line-height:1.2;color:var(--ink)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;z-index:-1;clip-path:polygon(0 0,calc(100% - 1.35rem) 0,100% 50%,calc(100% - 1.35rem) 100%,0 100%)}
+.ribbon::before{inset:0;background:#c9b68c}
+.ribbon::after{inset:3px 5px 3px 3px;background:var(--cream)}
+.ribbon small{white-space:nowrap;font-weight:400;font-size:1.0625rem}
+.ribbon:first-of-type{color:#fff}
+.ribbon:first-of-type::before{background:#f0b9a4}
+.ribbon:first-of-type::after{background:var(--red)}
+.ribbon:hover::after{filter:brightness(1.09)}
+.hero .ribbon:focus-visible{outline-color:#fff}
+.intro .note{margin-top:1.1rem;font-size:1.0625rem}
+.light{color:#fff}
+.hero .light:focus-visible{outline-color:#fff}
+.phone{display:none}
+.phone button{font:inherit;font-weight:700;color:#fff;background:none;border:0;padding:.4rem 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.phone button:focus-visible{outline-color:#fff}
+
+.time{border:0;margin:0;padding:0 0 1.5rem;min-width:0;color:var(--ink)}
+.time legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.said{min-height:3.2em;display:flex;align-items:flex-end;max-width:47rem}
+.said b{font-family:Alegreya,Palatino,Georgia,serif;font-weight:700}
+.years{display:grid;grid-template-columns:1.3fr repeat(7,1fr);margin-top:.8rem;border-top:2px solid var(--ink)}
+.years label{position:relative;padding:.85rem .2rem .5rem .55rem;font-size:1.0625rem;line-height:1.2;white-space:nowrap;cursor:pointer;border-left:2px solid var(--ink);background:repeating-linear-gradient(to right,var(--ink) 0 1px,transparent 1px 20%) 0 0/100% 5px no-repeat}
+.years input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.years label:has(:checked){font-weight:700}
+.years label:has(:checked)::before{content:"";position:absolute;left:-9px;top:-13px;border:8px solid transparent;border-top:12px solid var(--red);border-bottom:0}
+.years label:hover span{text-decoration:underline;text-underline-offset:.2em}
+.years label:has(:focus-visible){outline:3px solid var(--link);outline-offset:-1px}
+html:not(.js) .years{display:none}
+
+section{padding-block:clamp(3.5rem,7vw,6.5rem) 0}
+.play{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.75rem clamp(2rem,4vw,4rem);align-items:start}
+.play h2{grid-column:1/-1}
+.play picture,.play img{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{margin-top:.7rem;font-size:1.0625rem;color:var(--soft)}
+ol{margin:0;padding:0;list-style:none;counter-reset:n}
+.turns{display:grid;gap:1.4rem}
+.turns h3::before{counter-increment:n;content:counter(n) ". "}
+.turns li p{margin-top:.25rem}
+.win{margin-top:1.5rem;padding-top:1.3rem;border-top:1px solid #a9bac3}
+
+.open{display:grid;gap:2rem clamp(2rem,6vw,6rem);grid-template-columns:1fr 1fr}
+.open>*{min-width:0}
+.open h2,.open>p{grid-column:1/-1;max-width:40rem}
+.open>p{margin-top:-1rem}
+.open ol{margin-top:.9rem;display:grid;gap:.6rem}
+.open li{display:grid;grid-template-columns:1.5rem 1fr}
+.open li::before{counter-increment:n;content:counter(n) ".";font-family:Alegreya,Palatino,Georgia,serif;font-weight:700}
+.needs{margin-top:1rem;color:var(--soft)}
+
+.last{display:grid;gap:1.1rem;padding-bottom:4.5rem}
+.last>*{max-width:44rem}
+.last p,.last details{font-size:1.0625rem}
+summary{cursor:pointer;color:var(--link);text-decoration:underline;text-underline-offset:.18em}
+dl{margin:.8rem 0 0}
+dd{margin:0 0 .7rem;font:.875rem/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+
+@media (max-width:48rem){
+ :root{--edge:1.25rem}
+ body{font-size:1.125rem}
+ .hero{display:block;min-height:0;overflow:visible}
+ .intro{width:auto;margin:0;padding:2.6rem 1.25rem 1.7rem}
+ h1{font-size:clamp(3.4rem,17.5vw,5rem)}
+ .intro>p{font-size:1.25rem}
+ .ribbon{gap:.7rem;padding-left:1rem;padding-right:2.1rem;font-size:clamp(1.0625rem,5.4vw,1.3125rem)}
+ .map{position:relative;inset:auto;aspect-ratio:1/1}
+ .map img{object-position:50% 12%}
+ .map::after{background:linear-gradient(to bottom,var(--sea),rgb(15 71 104/0) 5rem),linear-gradient(to top,var(--haze),rgb(232 239 240/0) 4rem)}
+ .time{background:var(--haze);padding-top:.2rem}
+ .said{min-height:7.6em;align-items:flex-start}
+ .years label{padding:.8rem 0 .7rem .25rem;font-size:.9375rem;background-image:repeating-linear-gradient(to right,var(--ink) 0 1px,transparent 1px 50%)}
+ .play,.open{grid-template-columns:minmax(0,1fr)}
+ .play figure{margin-inline:-1.25rem}
+ figcaption{padding-inline:1.25rem}
+ .mobile .phone{display:block}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.map img.over{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="intro">
+  <h1>World Empire</h1>
+  <p>A board game of world conquest that runs from 500 BC to today. If you know Risk, you know the basics. You lead one empire with infantry, cavalry or tanks, ships and aircraft, alone or with friends.</p>
+  <p class="note phone">The game runs on a Mac or Windows computer, not on a phone. <button type="button" id="share" hidden>Send this page to yourself</button></p>
+  <div class="get" id="get">
+   <a class="ribbon" data-os="mac" href="https://github.com/ddebie12/world-empire-downloads/releases/latest/download/World-Empire-macOS.zip">Download for Mac <small>116 MB</small></a>
+   <a class="ribbon" data-os="win" href="https://github.com/ddebie12/world-empire-downloads/releases/latest/download/World-Empire-Windows.zip">Download for Windows <small>94 MB</small></a>
+  </div>
+  <p class="note">Playtest 1, 22 December 2026. It is free and still early, so expect rough edges. <a href="#open" class="light">How to open it the first time</a></p>
+ </div>
+ <div class="map"><picture><source media="(max-width:48rem)" srcset="map/4-narrow.webp"><img src="map/4.webp" width="2200" height="1375" decoding="sync" fetchpriority="high" alt="The game's map of Europe and North Africa in relief, with small armies standing on each territory"></picture></div>
+ <fieldset class="time">
+  <legend>See the map in another year</legend>
+  <div class="wrap">
+   <p class="said" aria-live="polite"><span id="said"><b>1810, Napoleonic Era.</b> Napoleon is master of Europe. Only Britain, safe behind its fleet, still holds out. Across the Atlantic a young republic has just doubled in size.</span></p>
+   <div class="years" id="years"></div>
+  </div>
+ </fieldset>
+</header>
+
+<main>
+<section class="wrap play">
+ <h2>Your first game</h2>
+ <figure>
+  <picture><source media="(max-width:48rem)" srcset="battle-narrow.webp" width="1100" height="312"><img src="battle.webp" width="2000" height="1250" loading="lazy" alt="A battle in the game: French and Austrian troops line up on both sides of the dice, with the odds and the Roll again button below"></picture>
+  <figcaption>France attacks Austria in 1810. The odds and everything that changes a roll are shown next to the dice.</figcaption>
+ </figure>
+ <div>
+  <ol class="turns">
+   <li><h3>Place</h3><p>Put your new troops on your own territories. You get more for every territory and every whole continent you hold.</p></li>
+   <li><h3>Attack</h3><p>Click one of your armies, then a red territory. You roll up to three dice, the defender up to two, and a tie goes to the defender.</p></li>
+   <li><h3>Move</h3><p>Move one army through your own land. Then it is the next empire’s turn.</p></li>
+  </ol>
+  <p class="win">Most games give you an ambition, shown under your empire’s name. Fulfil it first and you win. Press H at any time to read the rules.</p>
+ </div>
+</section>
+
+<section class="wrap open" id="open">
+ <h2>Opening it the first time</h2>
+ <p>World Empire is not registered with Apple or Microsoft yet, so your computer asks whether you trust it. You only do this once for each version.</p>
+ <div data-os="mac">
+  <h3>On a Mac</h3>
+  <ol>
+   <li>Unzip the download and drag World Empire to Applications.</li>
+   <li>Double-click it. Your Mac says it could not check the app. Close that message.</li>
+   <li>Open System Settings, then Privacy &amp; Security. Scroll down to Security and click Open Anyway. The button stays there for about an hour.</li>
+   <li>Confirm with your password. If the warning comes back, click Open.</li>
+  </ol>
+  <p class="needs">Needs macOS 13 or later, on Apple silicon or Intel.</p>
+ </div>
+ <div data-os="win">
+  <h3>On Windows</h3>
+  <ol>
+   <li>Right-click the download and choose Extract All.</li>
+   <li>Open the new folder and double-click World Empire.</li>
+   <li>If you see “Windows protected your PC”, click More info, then Run anyway.</li>
+  </ol>
+  <p class="needs">Needs 64-bit Windows 10 or 11 and a graphics chip that supports Vulkan. We have not been able to try the Windows version ourselves yet.</p>
+ </div>
+</section>
+
+<section class="wrap last">
+ <h2>Good to know</h2>
+ <p>You can play with friends on one computer or over your own network. Everyone needs the same playtest, so download it again together when a new one appears here.</p>
+ <details><summary>Check your download</summary><dl><dt>World-Empire-macOS.zip, SHA-256</dt><dd>c6c4a8a81a6cba8d0c6860857f3ce347e1f20f66e699048cfa18373d39553159</dd><dt>World-Empire-Windows.zip, SHA-256</dt><dd>d616085a9c6856b2e82837c161b8e6407632a388db6b65ae440562c4e06e9f23</dd></dl></details>
+ <p>The map is made with <a href="https://www.naturalearthdata.com/">Natural Earth</a> and elevation data from GEBCO, distributed by NASA Earth Observatory. The game runs on the <a href="https://godotengine.org/">Godot Engine</a>. The letters are <a href="fonts/OFL-Alegreya.txt">Alegreya</a> and <a href="fonts/OFL-AlegreyaSans.txt">Alegreya Sans</a> by Juan Pablo del Peral. World Empire was built with the help of AI.</p>
+ <p>Risk is a trademark of Hasbro. World Empire has no connection with Hasbro, NASA or GEBCO.</p>
+</section>
+</main>
+
+<script>
+(() => {
+ const d = document, $ = i => d.getElementById(i), root = d.documentElement; root.classList.add("js");
+ const years = [["500 BC", "Classical Antiquity", "Persia is the largest empire yet seen. Rome has just driven out its last king, and Greek cities quarrel over the sea lanes."], ["800", "Early Middle Ages", "Charlemagne is crowned in Rome. Baghdad and Chang'an are the largest cities on earth, and the first longships have been sighted off England."], ["1200", "Late Middle Ages", "On the steppe a chief named Temüjin is uniting the Mongol tribes. Venice is fitting out ships for a crusade, and China is split in two."], ["1500", "Age of Discovery", "Columbus is back from his third voyage. The Ottomans hold Constantinople, the Ming rule China, and two great empires in the Americas have never heard of either."], ["1810", "Napoleonic Era", "Napoleon is master of Europe. Only Britain, safe behind its fleet, still holds out. Across the Atlantic a young republic has just doubled in size."], ["1871", "Industrial Age", "Germany and Italy are united at last. The Suez Canal is open, Japan is catching up in a hurry, and every power looks to Africa."], ["1914", "World Wars", "One shot in Sarajevo, and the alliances of Europe drag each other into war."], ["1950", "Cold War to Today", "Two superpowers face each other across a divided Germany, and old colonies are becoming new countries."]];
+ const narrow = matchMedia("(max-width:48rem)"), map = d.querySelector(".map");
+ let now = 4, ask = 0;
+ // each year gets its own picture on top; once it has faded in, the ones below it go
+ const paint = i => {
+  const mine = ++ask, im = new Image(); im.className = "over"; im.decoding = "sync"; im.alt = "";
+  im.onload = () => {
+   if (mine !== ask) return;
+   map.append(im); im.offsetWidth; im.classList.add("on");
+   setTimeout(() => { while (im.previousElementSibling?.classList.contains("over")) im.previousElementSibling.remove(); }, 900);
+  };
+  im.src = `map/${i}${narrow.matches ? "-narrow" : ""}.webp`;
+ };
+ const show = i => { const y = years[i]; now = i; $("said").replaceChildren(Object.assign(d.createElement("b"), {textContent: `${y[0]}, ${y[1]}.`}), " " + y[2]); paint(i); };
+ years.forEach((y, i) => {
+  const l = d.createElement("label"), r = Object.assign(d.createElement("input"), {type: "radio", name: "year", value: i, checked: i === now});
+  r.setAttribute("aria-label", `${y[0]}, ${y[1]}`); r.addEventListener("change", () => show(i)); l.append(r, Object.assign(d.createElement("span"), {textContent: y[0]})); $("years").append(l);
+ });
+ narrow.addEventListener("change", () => paint(now));
+ const ua = navigator.userAgent, phone = /Android|iPhone|iPad|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1);
+ if (phone) root.classList.add("mobile");
+ else if (/Windows/.test(ua)) { $("get").prepend($("get").querySelector("[data-os=win]")); const o = $("open"); o.insertBefore(o.querySelector("[data-os=win]"), o.querySelector("[data-os=mac]")); }
+ if (phone && navigator.share) { $("share").hidden = false; $("share").onclick = () => navigator.share({title: d.title, url: location.href}).catch(() => {}); }
+})();
+</script>
+</body>
+</html>
